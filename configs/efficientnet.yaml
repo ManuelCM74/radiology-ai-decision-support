@@ -1,0 +1,38 @@
+model:
+  name: efficientnet_b0
+  pretrained: true
+  num_classes: 1
+
+training:
+  batch_size: 16
+  num_epochs: 10
+  seed: 42
+  num_workers: 4
+  pin_memory: false
+  use_pos_weight: true
+  pos_weight: "computed from train split"
+
+optimization:
+  optimizer: AdamW
+  learning_rate: 3.0e-4
+  weight_decay: 1.0e-4
+  loss: BCEWithLogitsLoss (with pos_weight)
+
+scheduler:
+  type: ReduceLROnPlateau
+  monitor: val_auc
+  mode: max
+  factor: 0.5
+  patience: 2
+
+checkpoint:
+  monitor_metric: val_auc
+  dir: notebooks/outputs/models
+
+operating_point:
+  target_specificity: 0.90
+  frozen_threshold: 0.8489854335784912
+
+notes:
+  - "Final frozen model used for inference."
+  - "Threshold chosen on validation and never tuned on test."

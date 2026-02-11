@@ -1,0 +1,43 @@
+[project]
+name = "rsna-pneumonia-xray"
+version = "0.1.0"
+description = "Chest X-ray pneumonia detection with explainability (decision support)"
+requires-python = ">=3.12"
+readme = "README.md"
+
+dependencies = [
+  "torch",
+  "torchvision",
+  "torchaudio",
+  "timm",
+  "pydicom",
+  "opencv-python",
+  "pillow",
+  "reportlab",
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "matplotlib",
+  "tqdm",
+  "albumentations",
+  "torchmetrics",
+  "grad-cam",
+]
+
+[project.optional-dependencies]
+dev = [
+  "jupyter",
+  "ipykernel",
+  "pytest",
+  "black",
+  "ruff",
+]
+demo = [
+  "streamlit",
+]
+
+[tool.uv]
+dev-dependencies = [
+  "jupyter",
+  "ipykernel",
+]

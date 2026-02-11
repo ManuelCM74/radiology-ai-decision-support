@@ -1,0 +1,41 @@
+# Data & artifacts (large/derived)
+data/raw/
+data/processed/
+data/splits/
+checkpoints/
+outputs/
+results/
+reports/
+*.ckpt
+*.pth
+*.pt
+*.dcm
+*.dicom
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Notebooks
+.ipynb_checkpoints/
+notebooks/outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Env
+.venv/
+venv/
+.env
+.env.*
+
+# OS
+.DS_Store
+.streamlit/

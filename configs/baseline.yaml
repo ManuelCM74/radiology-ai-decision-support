@@ -1,0 +1,22 @@
+model:
+  name: resnet18
+  pretrained: true
+  num_classes: 1
+
+training:
+  batch_size: 16
+  num_epochs: 1
+  seed: 42
+  num_workers: 0
+  pin_memory: false
+  early_stopping_patience: 1
+
+optimization:
+  optimizer: AdamW
+  learning_rate: 3.0e-4
+  weight_decay: 1.0e-4
+  loss: BCEWithLogitsLoss
+
+notes:
+  - "Baseline reference model for sanity checks."
+  - "Uses frozen preprocessing artifacts from Notebook 01."
