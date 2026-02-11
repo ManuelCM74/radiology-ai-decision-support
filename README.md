@@ -58,6 +58,12 @@ Test:
    - Resize to `512x512` (aspect ratio preserved)
    - Grayscale → 3 channels
 
+   **Augmentations note:**  
+   - **Training only:**  
+     - Shift/Scale/Rotate: `shift_limit=0.02`, `scale_limit=0.05`, `rotate_limit=7`, `p=0.5`  
+     - Brightness/Contrast: `brightness_limit=0.05`, `contrast_limit=0.05`, `p=0.3`  
+   - **Evaluation/Inference:** **no augmentations** (only `ToTensorV2()`).
+
 2. **Train a baseline**  
    **Why:** Establishes a reference point and validates data loading, labels, and metrics.  
    A simple baseline is trained to establish a reference point and validate the pipeline.
